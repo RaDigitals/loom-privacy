@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سياسة الخصوصية - LOOM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0E1A;
+      --card: #12162A;
+      --border: rgba(91, 200, 212, 0.12);
+      --cyan: #5BC8D4;
+      --purple: #7B5EA7;
+      --coral: #E8756A;
+      --gold: #F0C060;
+      --text: #E8EAF0;
+      --muted: rgba(232, 234, 240, 0.55);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(91,200,212,0.05) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(123,94,167,0.05) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      text-align: center;
+      padding: 56px 0 44px;
+    }
+
+    /* Logo */
+    .logo-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .icon-wrap {
+      position: relative;
+      width: 72px; height: 72px;
+    }
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      animation: spin linear infinite;
+    }
+    .ring-1 { width:72px;height:72px;top:0;left:0; border-top-color:#7b5ea7;border-right-color:#7b5ea7; animation-duration:4s; }
+    .ring-2 { width:52px;height:52px;top:10px;left:10px; border-bottom-color:#e8756a;border-left-color:#e8756a; animation-duration:3s;animation-direction:reverse; }
+    .ring-3 { width:32px;height:32px;top:20px;left:20px; border-top-color:#5bc8d4;border-right-color:#5bc8d4; animation-duration:2s; }
+    .core {
+      position:absolute;width:12px;height:12px;border-radius:50%;
+      background:radial-gradient(circle at 35% 35%,#fff,#c084fc);
+      top:30px;left:30px;
+      box-shadow:0 0 14px #c084fc,0 0 28px rgba(123,94,167,0.5);
+      animation:pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse {
+      0%,100% { transform:scale(1); box-shadow:0 0 14px #c084fc,0 0 28px rgba(123,94,167,0.5); }
+      50% { transform:scale(1.2); box-shadow:0 0 22px #c084fc,0 0 44px rgba(123,94,167,0.7); }
+    }
+    .wordmark {
+      font-family: 'Syne', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      background: linear-gradient(135deg, #e2d4f0 0%, #c084fc 40%, #e8756a 70%, #5bc8d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .tagline-logo {
+      font-size: 10px;
+      color: #6b5b7b;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(91,200,212,0.08);
+      border: 1px solid rgba(91,200,212,0.2);
+      color: var(--cyan);
+      padding: 5px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(91,200,212,0.3), rgba(123,94,167,0.3), transparent);
+      margin: 0 0 36px;
+    }
+
+    /* Intro card */
+    .intro-card {
+      background: linear-gradient(135deg, rgba(123,94,167,0.12), rgba(91,200,212,0.08));
+      border: 1px solid rgba(123,94,167,0.2);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      text-align: right;
+    }
+    .intro-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* Section */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 14px;
+      transition: border-color 0.3s;
+    }
+    .section:hover { border-color: rgba(91,200,212,0.25); }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .section-icon { font-size: 20px; }
+
+    .section-body {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.9;
+      text-align: right;
+      white-space: pre-line;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(91,200,212,0.07), rgba(123,94,167,0.07));
+      border: 1px solid rgba(91,200,212,0.2);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 28px;
+    }
+    .contact-box p { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+    .contact-box a { color: var(--cyan); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .contact-box a:hover { text-decoration: underline; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      color: rgba(232,234,240,0.18);
+      font-size: 12px;
+    }
+    .footer span {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 16px 60px; }
+      .header { padding: 40px 0 32px; }
+      .section { padding: 18px; }
+      .wordmark { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-wrap">
+      <div class="icon-wrap">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="core"></div>
+      </div>
+      <div class="wordmark">LOOM</div>
+    </div>
+    <h1>سياسة الخصوصية</h1>
+    <span class="badge">آخر تحديث: مارس 2026</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Intro -->
+  <div class="intro-card">
+    <p>نحن في LOOM نلتزم بحماية خصوصيتك. توضح هذه السياسة كيفية جمع معلوماتك واستخدامها وحمايتها عند استخدامك لتطبيقنا.</p>
+  </div>
+
+  <!-- 1 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">١. المعلومات التي نجمعها</span>
+      <span class="section-icon">📌</span>
+    </div>
+    <div class="section-body">نجمع المعلومات التالية عند استخدامك للتطبيق:
+
+• معلومات الحساب: الاسم، البريد الإلكتروني أو رقم الجوال، الصورة الشخصية، العمر، والجنس.
+
+• معلومات تلقائية: معرّف الجهاز، نظام التشغيل، وبيانات الاستخدام مثل وقت تسجيل الدخول وعدد المحادثات.
+
+• المحتوى: الرسائل النصية، الصوتية، الصور، والفيديوهات التي ترسلها داخل التطبيق.
+
+• بيانات المعاملات: سجلات شراء المجوهرات وباقات VIP.</div>
+  </div>
+
+  <!-- 2 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">٢. كيف نستخدم معلوماتك</span>
+      <span class="section-icon">🎯</span>
+    </div>
+    <div class="section-body">نستخدم معلوماتك للأغراض التالية:
+
+• تشغيل خدمة المحادثة العشوائية والتواصل بين المستخدمين.
+
+• تحسين تجربة المستخدم وتطوير ميزات جديدة.
+
+• إرسال إشعارات تتعلق بالتطبيق مثل طلبات الصداقة والرسائل.
+
+• عرض إعلانات مخصصة عبر Google AdMob للمستخدمين غير المشتركين في VIP.
+
+• منع الاحتيال وحماية أمان المستخدمين.</div>
+  </div>
+
+  <!-- 3 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">٣. مشاركة المعلومات مع أطراف ثالثة</span>
+      <span class="section-icon">🤝</span>
+    </div>
+    <div class="section-body">نشارك بعض المعلومات مع الأطراف التالية حصراً:
+
+• Google Firebase: لتخزين البيانات والمصادقة وإرسال الإشعارات.
+
+• Google AdMob: لعرض الإعلانات (معرّف الجهاز فقط، لا نشارك بياناتك الشخصية).
+
+• Agora: لتشغيل خدمة المكالمات الصوتية.
+
+لا نبيع بياناتك الشخصية لأي طرف ثالث تحت أي ظرف.</div>
+  </div>
+
+  <!-- 4 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">٤. أمان البيانات</span>
+      <span class="section-icon">🔒</span>
+    </div>
+    <div class="section-body">نتخذ إجراءات أمنية صارمة لحماية بياناتك:
+
+• تشفير البيانات أثناء النقل باستخدام بروتوكول HTTPS.
+
+• تخزين البيانات على خوادم Firebase المؤمّنة من Google.
+
+• تقييد الوصول للبيانات على المستخدم المخوّل فقط عبر قواعد Firestore.
+
+• لا يمكن لأي مستخدم الاطلاع على بيانات مستخدم آخر خارج المحادثة المشتركة.</div>
+  </div>
+
+  <!-- 5 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">٥. الصلاحيات التي يطلبها التطبيق</span>
+      <span class="section-icon">🎙️</span>
+    </div>
+    <div class="section-body">يطلب التطبيق الصلاحيات التالية:
+
+• الميكروفون: للرسائل الصوتية والمكالمات الصوتية.
+
+• الكاميرا والمعرض: لإرسال الصور والفيديو في المحادثات.
+
+• الإشعارات: لتلقي إشعارات الرسائل وطلبات الصداقة.
+
+جميع الصلاحيات اختيارية ولن يُستخدم أي منها خارج نطاق وظيفته في التطبيق.</div>
+  </div>
+
+  <!-- 6 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">٦. حماية الأطفال</span>
+      <span class="section-icon">👶</span>
+    </div>
+    <div class="section-body">تطبيق LOOM مخصص للمستخدمين الذين تجاوزوا عمر 17 سنة.
+
+• لا نجمع عن قصد أي بيانات من الأطفال دون سن 17.
+
+• إذا اكتشفنا أن مستخدماً دون هذا السن قد سجّل حساباً، سنقوم بحذف حسابه فوراً.
+
+• يُرجى من الآباء والأولياء الإبلاغ عن أي حساب لقاصر عبر التواصل معنا.</div>
+  </div>
+
+  <!-- 7 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">٧. حذف البيانات</span>
+      <span class="section-icon">🗑️</span>
+    </div>
+    <div class="section-body">يحق لك في أي وقت:
+
+• حذف حسابك بالكامل من داخل التطبيق (الإعدادات ← حذف الحساب).
+
+• عند حذف الحساب، تُحذف جميع بياناتك الشخصية من قواعد بياناتنا خلال 30 يوماً.
+
+• يمكنك طلب نسخة من بياناتك أو طلب حذفها بالتواصل معنا عبر البريد الإلكتروني.</div>
+  </div>
+
+  <!-- 8 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">٨. الإعلانات</span>
+      <span class="section-icon">📢</span>
+    </div>
+    <div class="section-body">يستخدم التطبيق Google AdMob لعرض الإعلانات:
+
+• تظهر الإعلانات فقط للمستخدمين غير المشتركين في باقة VIP.
+
+• قد يستخدم AdMob معرّف جهازك لتخصيص الإعلانات.
+
+• يمكنك إيقاف الإعلانات المخصصة من إعدادات جهازك.
+
+• الاشتراك في VIP يوقف جميع الإعلانات بالكامل.</div>
+  </div>
+
+  <!-- 9 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">٩. تعديل السياسة</span>
+      <span class="section-icon">✏️</span>
+    </div>
+    <div class="section-body">قد نُحدّث هذه السياسة من وقت لآخر.
+
+• سنُعلمك بأي تغييرات جوهرية عبر إشعار داخل التطبيق.
+
+• استمرارك في استخدام التطبيق بعد التعديل يُعدّ موافقة منك على السياسة الجديدة.
+
+• تاريخ آخر تحديث مذكور دائماً في أعلى هذه الصفحة.</div>
+  </div>
+
+  <!-- 10 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">١٠. التواصل معنا</span>
+      <span class="section-icon">📧</span>
+    </div>
+    <div class="section-body">إذا كان لديك أي استفسار أو طلب يتعلق بخصوصيتك، يمكنك التواصل معنا:
+
+• البريد الإلكتروني: support@loomapp-sa.com
+
+• سنرد على جميع الاستفسارات خلال 7 أيام عمل.</div>
+  </div>
+
+  <!-- Contact box -->
+  <div class="contact-box">
+    <p style="font-size:28px; margin-bottom:12px;">📬</p>
+    <p style="color:var(--text); font-weight:700; font-size:16px; margin-bottom:6px;">هل لديك استفسار؟</p>
+    <p>تواصل معنا في أي وقت</p>
+    <a href="mailto:support@loomapp-sa.com">support@loomapp-sa.com</a>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>© 2026 <span>LOOM</span> — جميع الحقوق محفوظة</p>
+  </div>
+
+</div>
+</body>
+</html>
